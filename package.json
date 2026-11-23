@@ -1,0 +1,36 @@
+{
+  "name": "hubspot-builder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Constructor visual local que genera temas de HubSpot (HubL, módulos arrastrables), con servidor MCP para Claude. Uso personal.",
+  "type": "module",
+  "bin": {
+    "hubspot-builder": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node bin/cli.mjs",
+    "mcp": "node bin/cli.mjs mcp",
+    "test": "node --test test/*.test.mjs",
+    "app": "electron .",
+    "app:build": "npm run app:source && electron-packager . hubspot-builder --platform=darwin --out=dist --overwrite --prune=true --ignore=^/dist --ignore=^/test --app-bundle-id=local.hubspot-builder --no-asar --icon=electron/icon.icns --arch=arm64",
+    "app:source": "node -e \"require('fs').writeFileSync('electron/source.json', JSON.stringify({ path: process.cwd() }))\"",
+    "app:build:intel": "npm run app:source && electron-packager . hubspot-builder --platform=darwin --out=dist --overwrite --prune=true --ignore=^/dist --ignore=^/test --app-bundle-id=local.hubspot-builder --no-asar --icon=electron/icon.icns --arch=x64"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "htm": "^3.1.1",
+    "marked": "^18.2.1",
+    "preact": "^11.2.0",
+    "sharp": "^0.35.5",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^45.4.1"
+  },
+  "main": "electron/main.cjs"
+}
